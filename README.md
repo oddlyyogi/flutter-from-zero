@@ -1,0 +1,48 @@
+# Flutter from Zero: flutter-from-zero
+
+[![ci](https://github.com/oddlyyogi/flutter-from-zero/actions/workflows/ci.yml/badge.svg)](https://github.com/oddlyyogi/flutter-from-zero/actions/workflows/ci.yml)
+
+The code for the **Flutter** video course. One app, **Streaks** (a habit tracker), grows chapter by chapter: from the
+`flutter create` counter to Dart models, widgets and layouts, taps and forms, navigation with go_router, view models
+with provider, saved data with shared_preferences and sqflite, a server with http, theming and animation, tests,
+performance work and a release build.
+
+Built with Flutter 3.50.3 and Dart 3.14.3. The root of this repository is the newest version of Streaks; each chapter's
+finished project is in [`chapters/`](chapters).
+
+| # | Chapter | Folder |
+|---|---------|--------|
+| 1 | Your First Flutter App Running | [chapters/01-your-first-flutter-app-running](chapters/01-your-first-flutter-app-running) |
+| 2 | Dart You Need for Flutter | coming soon |
+| 3 | Build Screens From Widgets | coming soon |
+| 4 | Layouts That Don't Overflow | coming soon |
+| 5 | Make Taps Actually Do Something | coming soon |
+| 6 | Move Between Screens | coming soon |
+| 7 | Untangle State From Widgets | coming soon |
+| 8 | Keep Data After Restarts | coming soon |
+| 9 | Load Data From the Internet | coming soon |
+| 10 | Make It Look Polished | coming soon |
+| 11 | Catch Bugs Before Users Do | coming soon |
+| 12 | Fix Janky Scrolling | coming soon |
+| 13 | Build It for Release | coming soon |
+
+## Run it
+
+```bash
+flutter pub get
+flutter run
+```
+
+Pick a device with `flutter devices` and `flutter run -d <device>`. iOS builds need Xcode on a Mac; Android and the web
+work everywhere. Check the code the same way the CI does:
+
+```bash
+flutter analyze
+flutter test
+```
+
+Each chapter folder is a complete Flutter project: `cd chapters/03-build-screens-from-widgets` and run the same commands.
+
+## License
+
+MIT

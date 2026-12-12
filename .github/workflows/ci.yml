@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+      - name: Get packages for the root and every chapter
+        run: for d in . chapters/*/; do (cd "$d" && flutter pub get); done
+      - name: Analyze and test every chapter and the root
+        run: |
+          set -e
+          for d in . chapters/*/; do
+            echo "::group::$d"
+            (cd "$d" && flutter analyze && \
+              if [ -d test ]; then flutter test; fi)
+            echo "::endgroup::"
+          done
