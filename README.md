@@ -18,7 +18,7 @@ finished project is in [`chapters/`](chapters).
 | 4 | Layouts That Don't Overflow | [chapters/04-layouts-that-dont-overflow](chapters/04-layouts-that-dont-overflow) |
 | 5 | Make Taps Actually Do Something | [chapters/05-make-taps-actually-do-something](chapters/05-make-taps-actually-do-something) |
 | 6 | Move Between Screens | [chapters/06-move-between-screens](chapters/06-move-between-screens) |
-| 7 | Untangle State From Widgets | coming soon |
+| 7 | Untangle State From Widgets | [chapters/07-untangle-state-from-widgets](chapters/07-untangle-state-from-widgets) |
 | 8 | Keep Data After Restarts | coming soon |
 | 9 | Load Data From the Internet | coming soon |
 | 10 | Make It Look Polished | coming soon |

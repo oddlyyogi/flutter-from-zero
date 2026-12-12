@@ -1,9 +1,9 @@
 import 'package:go_router/go_router.dart';
 
-import 'screens/add_habit_screen.dart';
-import 'screens/habit_detail_screen.dart';
-import 'screens/home_screen.dart';
-import 'screens/not_found_screen.dart';
+import 'ui/add_habit/add_habit_screen.dart';
+import 'ui/habit_detail/habit_detail_screen.dart';
+import 'ui/home/home_screen.dart';
+import 'ui/widgets/not_found_screen.dart';
 
 final router = GoRouter(
   routes: [
