@@ -1,0 +1,103 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/habit_store.dart';
+import '../models/habit.dart';
+import 'not_found_screen.dart';
+
+class HabitDetailScreen extends StatelessWidget {
+  const HabitDetailScreen({super.key, required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder(
+      valueListenable: habitsNotifier,
+      builder: (context, habits, _) {
+        final habit = findHabit(id);
+        if (habit == null) {
+          return NotFoundScreen(location: '/habit/$id');
+        }
+        return _HabitDetails(habit: habit);
+      },
+    );
+  }
+}
+
+class _HabitDetails extends StatelessWidget {
+  const _HabitDetails({required this.habit});
+
+  final Habit habit;
+
+  @override
+  Widget build(BuildContext context) {
+    final today = DateTime.now();
+    final done = habit.isDoneOn(today);
+    final textTheme = Theme.of(context).textTheme;
+    final week = [
+      for (var i = 6; i >= 0; i--)
+        DateTime(today.year, today.month, today.day - i),
+    ];
+
+    return Scaffold(
+      appBar: AppBar(title: Text(habit.name)),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: .stretch,
+          children: [
+            Text(
+              habit.emoji,
+              textAlign: .center,
+              style: const TextStyle(fontSize: 72),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              '${habit.streak(today)} day streak',
+              textAlign: .center,
+              style: textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 24),
+            Row(
+              mainAxisAlignment: .spaceEvenly,
+              children: [
+                for (final day in week)
+                  _DayDot(day: day, done: habit.isDoneOn(day)),
+              ],
+            ),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: () => toggleHabit(habit.id, today),
+              icon: Icon(done ? Icons.undo : Icons.check),
+              label: Text(done ? 'Undo today' : 'Mark today done'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DayDot extends StatelessWidget {
+  const _DayDot({required this.day, required this.done});
+
+  final DateTime day;
+  final bool done;
+
+  static const _letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      children: [
+        Text(_letters[day.weekday - 1]),
+        const SizedBox(height: 4),
+        Icon(
+          done ? Icons.check_circle : Icons.circle_outlined,
+          color: done ? colors.primary : colors.outline,
+        ),
+      ],
+    );
+  }
+}

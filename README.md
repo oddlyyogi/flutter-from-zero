@@ -17,7 +17,7 @@ finished project is in [`chapters/`](chapters).
 | 3 | Build Screens From Widgets | [chapters/03-build-screens-from-widgets](chapters/03-build-screens-from-widgets) |
 | 4 | Layouts That Don't Overflow | [chapters/04-layouts-that-dont-overflow](chapters/04-layouts-that-dont-overflow) |
 | 5 | Make Taps Actually Do Something | [chapters/05-make-taps-actually-do-something](chapters/05-make-taps-actually-do-something) |
-| 6 | Move Between Screens | coming soon |
+| 6 | Move Between Screens | [chapters/06-move-between-screens](chapters/06-move-between-screens) |
 | 7 | Untangle State From Widgets | coming soon |
 | 8 | Keep Data After Restarts | coming soon |
 | 9 | Load Data From the Internet | coming soon |

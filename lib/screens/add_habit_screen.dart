@@ -1,24 +1,19 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/habit_store.dart';
 import '../models/habit.dart';
 
 const habitEmojis = ['✅', '📚', '🚶', '💧', '🧘', '🏃', '🎹', '😴'];
 
-class AddHabitSheet extends StatefulWidget {
-  const AddHabitSheet({
-    super.key,
-    required this.existingNames,
-    required this.onSave,
-  });
-
-  final List<String> existingNames;
-  final ValueChanged<Habit> onSave;
+class AddHabitScreen extends StatefulWidget {
+  const AddHabitScreen({super.key});
 
   @override
-  State<AddHabitSheet> createState() => _AddHabitSheetState();
+  State<AddHabitScreen> createState() => _AddHabitScreenState();
 }
 
-class _AddHabitSheetState extends State<AddHabitSheet> {
+class _AddHabitScreenState extends State<AddHabitScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   String _emoji = habitEmojis.first;
@@ -37,8 +32,8 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
     if (name.length > 40) {
       return 'Keep it under 40 characters';
     }
-    final taken = widget.existingNames.any(
-      (n) => n.toLowerCase() == name.toLowerCase(),
+    final taken = habitsNotifier.value.any(
+      (h) => h.name.toLowerCase() == name.toLowerCase(),
     );
     if (taken) {
       return 'You already have this habit';
@@ -51,33 +46,23 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
       return;
     }
     final name = _nameController.text.trim();
-    widget.onSave(
-      Habit(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
-        name: name,
-        emoji: _emoji,
-      ),
+    final habit = Habit(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      name: name,
+      emoji: _emoji,
     );
-    Navigator.of(context).pop();
+    context.pop(habit);
   }
 
   @override
   Widget build(BuildContext context) {
-    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
-
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + keyboard),
-      child: Form(
+    return Scaffold(
+      appBar: AppBar(title: const Text('New habit')),
+      body: Form(
         key: _formKey,
-        child: Column(
-          mainAxisSize: .min,
-          crossAxisAlignment: .stretch,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
           children: [
-            Text(
-              'New habit',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 16),
             TextFormField(
               controller: _nameController,
               autofocus: true,

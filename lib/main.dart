@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/home_screen.dart';
+import 'router.dart';
 
 void main() {
   runApp(const StreaksApp());
@@ -11,12 +11,12 @@ class StreaksApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Streaks',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.teal),
       ),
-      home: const HomeScreen(),
+      routerConfig: router,
     );
   }
 }

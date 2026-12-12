@@ -9,12 +9,14 @@ class HabitGrid extends StatelessWidget {
     required this.habits,
     required this.today,
     required this.onToggle,
+    required this.onOpen,
     required this.columns,
   });
 
   final List<Habit> habits;
   final DateTime today;
   final ValueChanged<Habit> onToggle;
+  final ValueChanged<Habit> onOpen;
   final int columns;
 
   @override
@@ -32,6 +34,7 @@ class HabitGrid extends StatelessWidget {
           habit: habit,
           today: today,
           onToggle: () => onToggle(habit),
+          onTap: () => onOpen(habit),
         );
       },
     );
