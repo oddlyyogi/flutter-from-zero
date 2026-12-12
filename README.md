@@ -19,7 +19,7 @@ finished project is in [`chapters/`](chapters).
 | 5 | Make Taps Actually Do Something | [chapters/05-make-taps-actually-do-something](chapters/05-make-taps-actually-do-something) |
 | 6 | Move Between Screens | [chapters/06-move-between-screens](chapters/06-move-between-screens) |
 | 7 | Untangle State From Widgets | [chapters/07-untangle-state-from-widgets](chapters/07-untangle-state-from-widgets) |
-| 8 | Keep Data After Restarts | coming soon |
+| 8 | Keep Data After Restarts | [chapters/08-keep-data-after-restarts](chapters/08-keep-data-after-restarts) |
 | 9 | Load Data From the Internet | coming soon |
 | 10 | Make It Look Polished | coming soon |
 | 11 | Catch Bugs Before Users Do | coming soon |

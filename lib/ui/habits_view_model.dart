@@ -1,30 +1,54 @@
 import 'package:flutter/foundation.dart';
 
 import '../data/habit_repository.dart';
+import '../data/settings_repository.dart';
 import '../models/habit.dart';
+import '../models/sort_order.dart';
 
 class HabitsViewModel extends ChangeNotifier {
   HabitsViewModel({
     required this._repository,
+    required this._settings,
     this._clock = DateTime.now,
   });
 
   final HabitRepository _repository;
+  final SettingsRepository _settings;
   final DateTime Function() _clock;
 
   List<Habit> _habits = [];
   bool _isLoading = false;
+  SortOrder _sortOrder = SortOrder.added;
 
-  List<Habit> get habits => _habits;
   bool get isLoading => _isLoading;
+  SortOrder get sortOrder => _sortOrder;
   DateTime get today => _clock();
+
+  List<Habit> get habits => switch (_sortOrder) {
+    SortOrder.added => _habits,
+    SortOrder.name => [..._habits]..sort(_byName),
+    SortOrder.streak => [..._habits]..sort(_byStreak),
+  };
+
+  int _byName(Habit a, Habit b) =>
+      a.name.toLowerCase().compareTo(b.name.toLowerCase());
+
+  int _byStreak(Habit a, Habit b) =>
+      b.streak(today).compareTo(a.streak(today));
 
   Future<void> load() async {
     _isLoading = true;
     notifyListeners();
+    _sortOrder = await _settings.loadSortOrder();
     _habits = await _repository.loadHabits();
     _isLoading = false;
     notifyListeners();
+  }
+
+  Future<void> setSortOrder(SortOrder order) async {
+    _sortOrder = order;
+    notifyListeners();
+    await _settings.saveSortOrder(order);
   }
 
   Habit? habitById(String id) {

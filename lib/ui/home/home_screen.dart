@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/habit.dart';
+import '../../models/sort_order.dart';
 import '../habits_view_model.dart';
 import '../widgets/habit_grid.dart';
 import '../widgets/habit_list.dart';
@@ -29,6 +30,24 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Streaks'),
+        actions: [
+          ListenableBuilder(
+            listenable: viewModel,
+            builder: (context, _) => PopupMenuButton<SortOrder>(
+              icon: const Icon(Icons.sort),
+              tooltip: 'Sort habits',
+              initialValue: viewModel.sortOrder,
+              onSelected: viewModel.setSortOrder,
+              itemBuilder: (context) => [
+                for (final order in SortOrder.values)
+                  PopupMenuItem(
+                    value: order,
+                    child: Text(order.label),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         child: ListenableBuilder(

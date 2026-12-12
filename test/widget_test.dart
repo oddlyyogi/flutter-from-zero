@@ -6,6 +6,8 @@ import 'package:streaks/data/sample_habits.dart';
 import 'package:streaks/main.dart';
 import 'package:streaks/ui/habits_view_model.dart';
 
+import 'fake_settings_repository.dart';
+
 void main() {
   testWidgets('Home shows the sample habits', (tester) async {
     final repository = InMemoryHabitRepository(
@@ -13,8 +15,10 @@ void main() {
     );
     await tester.pumpWidget(
       ChangeNotifierProvider(
-        create: (_) =>
-            HabitsViewModel(repository: repository)..load(),
+        create: (_) => HabitsViewModel(
+          repository: repository,
+          settings: FakeSettingsRepository(),
+        )..load(),
         child: const StreaksApp(),
       ),
     );

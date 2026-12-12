@@ -3,12 +3,15 @@ import 'package:streaks/data/in_memory_habit_repository.dart';
 import 'package:streaks/models/habit.dart';
 import 'package:streaks/ui/habits_view_model.dart';
 
+import 'fake_settings_repository.dart';
+
 void main() {
   final today = DateTime(2026, 12, 12);
 
   HabitsViewModel createViewModel(List<Habit> habits) {
     return HabitsViewModel(
       repository: InMemoryHabitRepository(habits),
+      settings: FakeSettingsRepository(),
       clock: () => today,
     );
   }
