@@ -26,6 +26,15 @@ class Habit {
     return count;
   }
 
+  Habit toggled(DateTime day) {
+    final date = dateOnly(day);
+    final days = {...doneDays};
+    if (!days.remove(date)) {
+      days.add(date);
+    }
+    return Habit(id: id, name: name, emoji: emoji, doneDays: days);
+  }
+
   @override
   String toString() => 'Habit($id, $name, ${doneDays.length} days)';
 }

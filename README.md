@@ -16,7 +16,7 @@ finished project is in [`chapters/`](chapters).
 | 2 | Dart You Need for Flutter | [chapters/02-dart-you-need-for-flutter](chapters/02-dart-you-need-for-flutter) |
 | 3 | Build Screens From Widgets | [chapters/03-build-screens-from-widgets](chapters/03-build-screens-from-widgets) |
 | 4 | Layouts That Don't Overflow | [chapters/04-layouts-that-dont-overflow](chapters/04-layouts-that-dont-overflow) |
-| 5 | Make Taps Actually Do Something | coming soon |
+| 5 | Make Taps Actually Do Something | [chapters/05-make-taps-actually-do-something](chapters/05-make-taps-actually-do-something) |
 | 6 | Move Between Screens | coming soon |
 | 7 | Untangle State From Widgets | coming soon |
 | 8 | Keep Data After Restarts | coming soon |

@@ -7,15 +7,18 @@ class HabitTile extends StatelessWidget {
     super.key,
     required this.habit,
     required this.today,
+    required this.onToggle,
   });
 
   final Habit habit;
   final DateTime today;
+  final VoidCallback onToggle;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final streak = habit.streak(today);
+    final done = habit.isDoneOn(today);
 
     return Card(
       child: Padding(
@@ -46,14 +49,32 @@ class HabitTile extends StatelessWidget {
                     overflow: .ellipsis,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  Text('$streak day streak'),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.local_fire_department,
+                        size: 16,
+                        color: streak > 0
+                            ? Colors.orange
+                            : colors.outline,
+                      ),
+                      const SizedBox(width: 4),
+                      Text('$streak day streak'),
+                    ],
+                  ),
                 ],
               ),
             ),
             const SizedBox(width: 8),
-            Icon(
-              Icons.local_fire_department,
-              color: streak > 0 ? Colors.orange : colors.outline,
+            IconButton(
+              tooltip: done ? 'Undo today' : 'Mark today done',
+              isSelected: done,
+              onPressed: onToggle,
+              icon: const Icon(Icons.radio_button_unchecked),
+              selectedIcon: Icon(
+                Icons.check_circle,
+                color: colors.primary,
+              ),
             ),
           ],
         ),

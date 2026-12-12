@@ -8,10 +8,12 @@ class HabitList extends StatelessWidget {
     super.key,
     required this.habits,
     required this.today,
+    required this.onToggle,
   });
 
   final List<Habit> habits;
   final DateTime today;
+  final ValueChanged<Habit> onToggle;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +21,12 @@ class HabitList extends StatelessWidget {
       padding: const EdgeInsets.all(8),
       itemCount: habits.length,
       itemBuilder: (context, index) {
-        return HabitTile(habit: habits[index], today: today);
+        final habit = habits[index];
+        return HabitTile(
+          habit: habit,
+          today: today,
+          onToggle: () => onToggle(habit),
+        );
       },
     );
   }
