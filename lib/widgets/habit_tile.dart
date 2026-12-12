@@ -36,17 +36,21 @@ class HabitTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 16),
-            Column(
-              crossAxisAlignment: .start,
-              children: [
-                Text(
-                  habit.name,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                Text('$streak day streak'),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: .start,
+                children: [
+                  Text(
+                    habit.name,
+                    maxLines: 1,
+                    overflow: .ellipsis,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  Text('$streak day streak'),
+                ],
+              ),
             ),
-            const Spacer(),
+            const SizedBox(width: 8),
             Icon(
               Icons.local_fire_department,
               color: streak > 0 ? Colors.orange : colors.outline,

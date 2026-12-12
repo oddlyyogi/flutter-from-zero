@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/sample_habits.dart';
-import '../widgets/habit_tile.dart';
+import '../widgets/habit_grid.dart';
+import '../widgets/habit_list.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,13 +17,19 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Streaks'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Column(
-          children: [
-            for (final habit in habits)
-              HabitTile(habit: habit, today: today),
-          ],
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            if (width < 600) {
+              return HabitList(habits: habits, today: today);
+            }
+            return HabitGrid(
+              habits: habits,
+              today: today,
+              columns: width < 900 ? 2 : 3,
+            );
+          },
         ),
       ),
     );
