@@ -28,9 +28,13 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Streaks'),
         actions: [
+          IconButton(
+            tooltip: 'Habit ideas',
+            onPressed: () => context.push('/ideas'),
+            icon: const Icon(Icons.lightbulb_outline),
+          ),
           ListenableBuilder(
             listenable: viewModel,
             builder: (context, _) => PopupMenuButton<SortOrder>(
@@ -54,7 +58,9 @@ class HomeScreen extends StatelessWidget {
           listenable: viewModel,
           builder: (context, _) {
             if (viewModel.isLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(
+                child: CircularProgressIndicator.adaptive(),
+              );
             }
             return LayoutBuilder(
               builder: (context, constraints) {

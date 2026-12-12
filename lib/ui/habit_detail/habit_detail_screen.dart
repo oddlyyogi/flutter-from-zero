@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../models/habit.dart';
 import '../habits_view_model.dart';
+import '../widgets/habit_avatar.dart';
 import '../widgets/not_found_screen.dart';
 
 class HabitDetailScreen extends StatelessWidget {
@@ -15,7 +16,7 @@ class HabitDetailScreen extends StatelessWidget {
     final viewModel = context.watch<HabitsViewModel>();
     if (viewModel.isLoading) {
       return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
+        body: Center(child: CircularProgressIndicator.adaptive()),
       );
     }
     final habit = viewModel.habitById(id);
@@ -57,10 +58,8 @@ class _HabitDetails extends StatelessWidget {
         child: Column(
           crossAxisAlignment: .stretch,
           children: [
-            Text(
-              habit.emoji,
-              textAlign: .center,
-              style: const TextStyle(fontSize: 72),
+            Center(
+              child: HabitAvatar(habit: habit, done: done, size: 120),
             ),
             const SizedBox(height: 16),
             Text(

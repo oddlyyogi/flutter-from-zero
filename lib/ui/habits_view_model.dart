@@ -86,11 +86,16 @@ class HabitsViewModel extends ChangeNotifier {
     return null;
   }
 
-  Future<Habit> addHabit(String name, String emoji) async {
+  Future<Habit> addHabit(
+    String name,
+    String emoji, {
+    bool doneToday = false,
+  }) async {
     final habit = Habit(
       id: today.microsecondsSinceEpoch.toString(),
       name: name.trim(),
       emoji: emoji,
+      doneDays: {if (doneToday) dateOnly(today)},
     );
     _habits = [..._habits, habit];
     notifyListeners();

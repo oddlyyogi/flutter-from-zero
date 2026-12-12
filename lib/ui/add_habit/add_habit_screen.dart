@@ -17,6 +17,7 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   String _emoji = habitEmojis.first;
+  bool _doneToday = false;
 
   @override
   void dispose() {
@@ -32,6 +33,7 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
     final habit = await viewModel.addHabit(
       _nameController.text,
       _emoji,
+      doneToday: _doneToday,
     );
     if (mounted) {
       context.pop(habit);
@@ -74,7 +76,15 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
                   ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
+            SwitchListTile.adaptive(
+              title: const Text('Already done today'),
+              value: _doneToday,
+              onChanged: (value) {
+                setState(() => _doneToday = value);
+              },
+            ),
+            const SizedBox(height: 8),
             FilledButton(
               onPressed: _save,
               child: const Text('Add habit'),

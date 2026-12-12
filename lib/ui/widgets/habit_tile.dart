@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/habit.dart';
+import 'habit_avatar.dart';
 
 class HabitTile extends StatelessWidget {
   const HabitTile({
@@ -30,19 +31,7 @@ class HabitTile extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              Container(
-                width: 48,
-                height: 48,
-                alignment: .center,
-                decoration: BoxDecoration(
-                  color: colors.primaryContainer,
-                  shape: .circle,
-                ),
-                child: Text(
-                  habit.emoji,
-                  style: const TextStyle(fontSize: 24),
-                ),
-              ),
+              HabitAvatar(habit: habit, done: done),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
@@ -56,15 +45,23 @@ class HabitTile extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        Icon(
-                          Icons.local_fire_department,
-                          size: 16,
-                          color: streak > 0
-                              ? Colors.orange
-                              : colors.outline,
+                        AnimatedOpacity(
+                          opacity: streak > 0 ? 1 : 0.3,
+                          duration: const Duration(milliseconds: 300),
+                          child: const Icon(
+                            Icons.local_fire_department,
+                            size: 16,
+                            color: Colors.orange,
+                          ),
                         ),
                         const SizedBox(width: 4),
-                        Text('$streak day streak'),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 300),
+                          child: Text(
+                            '$streak day streak',
+                            key: ValueKey(streak),
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -73,12 +70,18 @@ class HabitTile extends StatelessWidget {
               const SizedBox(width: 8),
               IconButton(
                 tooltip: done ? 'Undo today' : 'Mark today done',
-                isSelected: done,
                 onPressed: onToggle,
-                icon: const Icon(Icons.radio_button_unchecked),
-                selectedIcon: Icon(
-                  Icons.check_circle,
-                  color: colors.primary,
+                icon: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  transitionBuilder: (child, animation) =>
+                      ScaleTransition(scale: animation, child: child),
+                  child: Icon(
+                    done
+                        ? Icons.check_circle
+                        : Icons.radio_button_unchecked,
+                    key: ValueKey(done),
+                    color: done ? colors.primary : null,
+                  ),
                 ),
               ),
             ],
