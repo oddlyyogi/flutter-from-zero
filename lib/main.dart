@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'models/habit.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -11,7 +13,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Streaks',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.teal)),
+      theme: ThemeData(
+        colorScheme: .fromSeed(seedColor: Colors.teal),
+      ),
       home: const MyHomePage(title: 'Streaks'),
     );
   }
@@ -28,6 +32,17 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
+  final today = DateTime.now();
+
+  late final habit = Habit(
+    id: 'read',
+    name: 'Read 10 pages',
+    emoji: '📚',
+    doneDays: {
+      for (var i = 0; i < 3; i++)
+        DateTime(today.year, today.month, today.day - i),
+    },
+  );
 
   void _incrementCounter() {
     setState(() {
@@ -46,6 +61,12 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: .center,
           children: [
+            Text(
+              '${habit.emoji} ${habit.name}',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            Text('🔥 ${habit.streak(today)} day streak'),
+            const SizedBox(height: 32),
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',

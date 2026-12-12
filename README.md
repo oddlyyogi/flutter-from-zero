@@ -13,7 +13,7 @@ finished project is in [`chapters/`](chapters).
 | # | Chapter | Folder |
 |---|---------|--------|
 | 1 | Your First Flutter App Running | [chapters/01-your-first-flutter-app-running](chapters/01-your-first-flutter-app-running) |
-| 2 | Dart You Need for Flutter | coming soon |
+| 2 | Dart You Need for Flutter | [chapters/02-dart-you-need-for-flutter](chapters/02-dart-you-need-for-flutter) |
 | 3 | Build Screens From Widgets | coming soon |
 | 4 | Layouts That Don't Overflow | coming soon |
 | 5 | Make Taps Actually Do Something | coming soon |
