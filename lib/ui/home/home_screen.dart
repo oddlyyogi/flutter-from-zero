@@ -69,6 +69,7 @@ class HomeScreen extends StatelessWidget {
                   return HabitList(
                     habits: viewModel.habits,
                     today: viewModel.today,
+                    statsOf: viewModel.statsOf,
                     onToggle: viewModel.toggleToday,
                     onOpen: open,
                   );
@@ -76,6 +77,7 @@ class HomeScreen extends StatelessWidget {
                 return HabitGrid(
                   habits: viewModel.habits,
                   today: viewModel.today,
+                  statsOf: viewModel.statsOf,
                   columns: width < 900 ? 2 : 3,
                   onToggle: viewModel.toggleToday,
                   onOpen: open,

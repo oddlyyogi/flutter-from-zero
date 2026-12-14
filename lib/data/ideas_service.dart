@@ -20,11 +20,13 @@ class IdeasService {
     if (response.statusCode != 200) {
       throw IdeasException('Server error ${response.statusCode}');
     }
-    final list = jsonDecode(response.body) as List<dynamic>;
-    return [
-      for (final item in list)
-        Idea.fromJson(item as Map<String, dynamic>),
-    ];
+    return switch (jsonDecode(response.body)) {
+      List<dynamic> list => [
+        for (final item in list)
+          Idea.fromJson(item as Map<String, dynamic>),
+      ],
+      _ => throw const FormatException('Expected a list'),
+    };
   }
 }
 

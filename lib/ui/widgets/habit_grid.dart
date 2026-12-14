@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/habit.dart';
+import '../../models/habit_stats.dart';
 import 'habit_tile.dart';
 
 class HabitGrid extends StatelessWidget {
@@ -8,6 +9,7 @@ class HabitGrid extends StatelessWidget {
     super.key,
     required this.habits,
     required this.today,
+    required this.statsOf,
     required this.onToggle,
     required this.onOpen,
     required this.columns,
@@ -15,6 +17,7 @@ class HabitGrid extends StatelessWidget {
 
   final List<Habit> habits;
   final DateTime today;
+  final HabitStats Function(Habit habit) statsOf;
   final ValueChanged<Habit> onToggle;
   final ValueChanged<Habit> onOpen;
   final int columns;
@@ -31,8 +34,10 @@ class HabitGrid extends StatelessWidget {
       itemBuilder: (context, index) {
         final habit = habits[index];
         return HabitTile(
+          key: ValueKey(habit.id),
           habit: habit,
           today: today,
+          stats: statsOf(habit),
           onToggle: () => onToggle(habit),
           onTap: () => onOpen(habit),
         );

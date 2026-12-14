@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/habit.dart';
+import '../../models/habit_stats.dart';
 import 'habit_avatar.dart';
 
 class HabitTile extends StatelessWidget {
@@ -8,19 +9,21 @@ class HabitTile extends StatelessWidget {
     super.key,
     required this.habit,
     required this.today,
+    required this.stats,
     required this.onToggle,
     required this.onTap,
   });
 
   final Habit habit;
   final DateTime today;
+  final HabitStats stats;
   final VoidCallback onToggle;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final streak = habit.streak(today);
+    final streak = stats.streak;
     final done = habit.isDoneOn(today);
 
     return Card(
@@ -60,6 +63,15 @@ class HabitTile extends StatelessWidget {
                           child: Text(
                             '$streak day streak',
                             key: ValueKey(streak),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            'best ${stats.best}',
+                            maxLines: 1,
+                            overflow: .ellipsis,
+                            style: TextStyle(color: colors.outline),
                           ),
                         ),
                       ],

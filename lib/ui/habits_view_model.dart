@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../data/habit_repository.dart';
 import '../data/settings_repository.dart';
 import '../models/habit.dart';
+import '../models/habit_stats.dart';
 import '../models/sort_order.dart';
 
 class HabitsViewModel extends ChangeNotifier {
@@ -17,6 +18,8 @@ class HabitsViewModel extends ChangeNotifier {
   final DateTime Function() _clock;
 
   List<Habit> _habits = [];
+  List<Habit> _sorted = [];
+  Map<String, HabitStats> _stats = {};
   bool _isLoading = false;
   SortOrder _sortOrder = SortOrder.added;
 
@@ -24,29 +27,48 @@ class HabitsViewModel extends ChangeNotifier {
   SortOrder get sortOrder => _sortOrder;
   DateTime get today => _clock();
 
-  List<Habit> get habits => switch (_sortOrder) {
-    SortOrder.added => _habits,
-    SortOrder.name => [..._habits]..sort(_byName),
-    SortOrder.streak => [..._habits]..sort(_byStreak),
-  };
+  List<Habit> get habits => _sorted;
+
+  HabitStats statsOf(Habit habit) =>
+      _stats[habit.id] ?? (streak: 0, best: 0);
+
+  void _sort() {
+    _sorted = switch (_sortOrder) {
+      SortOrder.added => _habits,
+      SortOrder.name => [..._habits]..sort(_byName),
+      SortOrder.streak => [..._habits]..sort(_byStreak),
+    };
+  }
 
   int _byName(Habit a, Habit b) =>
       a.name.toLowerCase().compareTo(b.name.toLowerCase());
 
   int _byStreak(Habit a, Habit b) =>
-      b.streak(today).compareTo(a.streak(today));
+      statsOf(b).streak.compareTo(statsOf(a).streak);
+
+  void _update(Habit habit) {
+    _stats[habit.id] = habitStats(habit, today);
+    _sort();
+    notifyListeners();
+  }
 
   Future<void> load() async {
     _isLoading = true;
     notifyListeners();
     _sortOrder = await _settings.loadSortOrder();
     _habits = await _repository.loadHabits();
+    final input = (_habits, today);
+    _stats = _habits.length > 200
+        ? await compute(statsFor, input)
+        : statsFor(input);
+    _sort();
     _isLoading = false;
     notifyListeners();
   }
 
   Future<void> setSortOrder(SortOrder order) async {
     _sortOrder = order;
+    _sort();
     notifyListeners();
     await _settings.saveSortOrder(order);
   }
@@ -65,7 +87,7 @@ class HabitsViewModel extends ChangeNotifier {
     _habits = [
       for (final h in _habits) h.id == habit.id ? updated : h,
     ];
-    notifyListeners();
+    _update(updated);
     await _repository.saveHabit(updated);
   }
 
@@ -98,7 +120,7 @@ class HabitsViewModel extends ChangeNotifier {
       doneDays: {if (doneToday) dateOnly(today)},
     );
     _habits = [..._habits, habit];
-    notifyListeners();
+    _update(habit);
     await _repository.saveHabit(habit);
     return habit;
   }

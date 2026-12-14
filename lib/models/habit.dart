@@ -1,3 +1,5 @@
+import 'dart:math';
+
 class Habit {
   const Habit({
     required this.id,
@@ -26,6 +28,18 @@ class Habit {
     return count;
   }
 
+  int get bestStreak {
+    final days = [for (final day in doneDays) dayNumber(day)]..sort();
+    var best = 0;
+    var run = 0;
+    for (var i = 0; i < days.length; i++) {
+      final continues = i > 0 && days[i] == days[i - 1] + 1;
+      run = continues ? run + 1 : 1;
+      best = max(best, run);
+    }
+    return best;
+  }
+
   Habit toggled(DateTime day) {
     final date = dateOnly(day);
     final days = {...doneDays};
@@ -44,3 +58,8 @@ DateTime dateOnly(DateTime time) =>
 
 DateTime previousDay(DateTime day) =>
     DateTime(day.year, day.month, day.day - 1);
+
+int dayNumber(DateTime day) {
+  final utc = DateTime.utc(day.year, day.month, day.day);
+  return utc.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+}

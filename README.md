@@ -23,7 +23,7 @@ finished project is in [`chapters/`](chapters).
 | 9 | Load Data From the Internet | [chapters/09-load-data-from-the-internet](chapters/09-load-data-from-the-internet) |
 | 10 | Make It Look Polished | [chapters/10-make-it-look-polished](chapters/10-make-it-look-polished) |
 | 11 | Catch Bugs Before Users Do | coming soon |
-| 12 | Fix Janky Scrolling | coming soon |
+| 12 | Fix Janky Scrolling | [chapters/12-fix-janky-scrolling](chapters/12-fix-janky-scrolling) |
 | 13 | Build It for Release | coming soon |
 
 ## Run it

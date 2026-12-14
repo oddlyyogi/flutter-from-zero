@@ -1,9 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:streaks/data/in_memory_habit_repository.dart';
+import 'package:streaks/models/sort_order.dart';
 import 'package:streaks/models/habit.dart';
 import 'package:streaks/ui/habits_view_model.dart';
 
-import 'fake_settings_repository.dart';
+import '../fakes.dart';
 
 void main() {
   final today = DateTime(2026, 12, 12);
@@ -55,5 +56,23 @@ void main() {
       'You already have this habit',
     );
     expect(viewModel.validateName('Walk'), isNull);
+  });
+
+  test('sorts by name and remembers the choice', () async {
+    final settings = FakeSettingsRepository();
+    final viewModel = HabitsViewModel(
+      repository: InMemoryHabitRepository([
+        const Habit(id: 'w', name: 'Walk'),
+        const Habit(id: 'r', name: 'read'),
+      ]),
+      settings: settings,
+      clock: () => today,
+    );
+    await viewModel.load();
+
+    await viewModel.setSortOrder(SortOrder.name);
+
+    expect(viewModel.habits.map((h) => h.name), ['read', 'Walk']);
+    expect(settings.saved, SortOrder.name);
   });
 }
