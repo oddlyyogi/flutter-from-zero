@@ -24,7 +24,7 @@ finished project is in [`chapters/`](chapters).
 | 10 | Make It Look Polished | [chapters/10-make-it-look-polished](chapters/10-make-it-look-polished) |
 | 11 | Catch Bugs Before Users Do | coming soon |
 | 12 | Fix Janky Scrolling | [chapters/12-fix-janky-scrolling](chapters/12-fix-janky-scrolling) |
-| 13 | Build It for Release | coming soon |
+| 13 | Build It for Release | [chapters/13-build-it-for-release](chapters/13-build-it-for-release) |
 
 ## Run it
 

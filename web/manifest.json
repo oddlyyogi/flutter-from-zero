@@ -1,11 +1,11 @@
 {
-    "name": "streaks",
-    "short_name": "streaks",
+    "name": "Streaks",
+    "short_name": "Streaks",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#00897B",
+    "theme_color": "#00897B",
+    "description": "Build habits and keep your streaks.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
